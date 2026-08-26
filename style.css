@@ -1,0 +1,619 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #16001f, #35002f, #16001f);
+    color: white;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.card {
+    width: 100%;
+    max-width: 420px;
+    padding: 35px 25px;
+    text-align: center;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    animation: appear 1s ease;
+}
+
+.emoji {
+    font-size: 55px;
+    margin-bottom: 15px;
+    animation: float 2s ease-in-out infinite;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    font-size: 17px;
+    opacity: 0.9;
+    margin-bottom: 18px;
+}
+
+.message {
+    font-size: 15px;
+    line-height: 1.7;
+    opacity: 0.8;
+    margin-bottom: 28px;
+}
+
+button {
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    background: white;
+    color: #7a125f;
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
+    transition: 0.3s;
+}
+
+button:active {
+    transform: scale(0.94);
+}
+
+button:hover {
+    transform: translateY(-3px);
+}
+
+.hearts::before,
+.hearts::after {
+    content: "♥  ♥  ♥  ♥  ♥";
+    position: fixed;
+    width: 100%;
+    left: 0;
+    text-align: center;
+    color: rgba(255, 180, 220, 0.25);
+    font-size: 25px;
+    letter-spacing: 30px;
+    animation: moveHearts 8s linear infinite;
+    pointer-events: none;
+}
+
+.hearts::before {
+    top: 100%;
+}
+
+.hearts::after {
+    top: 110%;
+    animation-delay: 4s;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes moveHearts {
+    from {
+        transform: translateY(0);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(-120vh);
+        opacity: 0;
+    }
+}
+.hidden {
+    display: none !important;
+}
+
+.mission {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+.mission.hidden {
+    display: none;
+}
+
+.mission-text {
+    margin: 15px 0;
+    line-height: 1.6;
+}
+
+.choices {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.choice {
+    width: 100%;
+}
+
+.response {
+    margin-top: 20px;
+    min-height: 25px;
+    line-height: 1.5;
+}
+.apology-text {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.apology-text strong {
+    font-size: 16px;
+}
+.personal-note {
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    line-height: 1.7;
+    font-size: 14px;
+    text-align: left;
+    animation: noteAppear 0.5s ease;
+}
+
+.continue-btn {
+    margin-top: 18px;
+    animation: noteAppear 0.5s ease;
+}
+
+.apology-text {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.apology-text strong {
+    font-size: 16px;
+}
+
+@keyframes noteAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+.mission .card {
+    max-height: none;
+}
+
+.choices {
+    width: 100%;
+}
+
+.choice,
+.choice2,
+.choice3,
+.continue-btn {
+    position: relative;
+    z-index: 10;
+}
+
+.personal-note {
+    max-height: none;
+    overflow: visible;
+}
+
+@media (max-width: 480px) {
+
+    .mission {
+        align-items: flex-start;
+        padding-top: 30px;
+        padding-bottom: 40px;
+    }
+
+    .mission .card {
+        margin: 10px 0;
+    }
+
+}
+.final-card {
+    position: relative;
+}
+
+.final-heart {
+    font-size: 65px;
+    animation: finalPulse 1.5s ease-in-out infinite;
+}
+
+.final-message {
+    margin-bottom: 16px;
+}
+
+.final-line {
+    margin-top: 25px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.final-hearts {
+    margin-top: 25px;
+    font-size: 24px;
+    letter-spacing: 8px;
+    animation: finalGlow 2s ease-in-out infinite;
+}
+
+@keyframes finalPulse {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+
+}
+
+@keyframes finalGlow {
+
+    0%, 100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+}
+/* =========================
+   APOLOGY DESIGN
+========================= */
+
+.apology-card {
+    animation: noteAppear 0.7s ease;
+}
+
+.apology-card h2 {
+    margin-bottom: 20px;
+}
+
+.apology-card h3 {
+    margin-top: 15px;
+    margin-bottom: 12px;
+    font-size: 19px;
+}
+
+.apology-text {
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 16px;
+}
+
+.apology-text strong {
+    font-size: 16px;
+}
+
+.apology-divider {
+    margin: 24px 0;
+    font-size: 22px;
+    opacity: 0.8;
+}
+
+.promise-text {
+    padding: 15px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.final-apology-line {
+    margin-top: 28px;
+    font-size: 21px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.small-note {
+    margin-top: 12px;
+    margin-bottom: 22px;
+    font-size: 13px;
+    line-height: 1.6;
+    opacity: 0.75;
+    text-align: center;
+}
+/* =========================
+   FINAL SURPRISE
+========================== */
+
+.surprise-content {
+    margin-top: 25px;
+    padding: 20px;
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    text-align: left;
+}
+
+.surprise-content h3 {
+    text-align: center;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.surprise-content p {
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.surprise-icon {
+    text-align: center;
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.special-line {
+    text-align: center;
+    font-size: 18px !important;
+    font-weight: bold;
+}
+
+.surprise-show {
+    animation: surpriseReveal 0.8s ease;
+}
+
+@keyframes surpriseReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+.reflection-box {
+    margin: 18px 0 25px;
+    padding: 18px;
+    border-radius: 18px;
+
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.reflection-box p {
+    font-size: 14px;
+    line-height: 1.75;
+    margin: 0 0 15px;
+}
+
+.reflection-box p:last-child {
+    margin-bottom: 0;
+}
+/* =========================
+   FINAL LETTER
+========================= */
+
+.gift-icon {
+    font-size: 70px;
+    margin-bottom: 15px;
+    animation: giftFloat 2s ease-in-out infinite;
+}
+
+.letter-icon {
+    text-align: center;
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.surprise-content {
+    margin-top: 25px;
+    padding: 22px;
+
+    border-radius: 22px;
+
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    text-align: left;
+}
+
+.surprise-content h3 {
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 22px;
+}
+
+.surprise-content p {
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.letter-divider {
+    text-align: center;
+    margin: 25px 0;
+    opacity: 0.7;
+}
+
+.letter-ending {
+    text-align: center;
+    line-height: 2 !important;
+}
+
+.signature {
+    text-align: right;
+    margin-top: 28px;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+.surprise-show {
+    animation: letterOpen 0.9s ease;
+}
+
+@keyframes giftFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+
+}
+
+@keyframes letterOpen {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+.signature span {
+    display: block;
+    margin-top: 8px;
+    font-size: 13px;
+    opacity: 0.8;
+}
+@media (max-width: 480px) {
+
+    .mission {
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: 25px 14px 45px;
+        box-sizing: border-box;
+    }
+
+    .mission .card {
+        max-height: none;
+        overflow: visible;
+    }
+
+    body {
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+}
+.intro-note {
+    font-size: 14px;
+    line-height: 1.6;
+    opacity: 0.8;
+    margin: 12px auto 20px;
+    text-align: center;
+}
+.loading-message {
+    margin-top: 18px;
+    font-size: 14px;
+    opacity: 0.85;
+    animation: loadingFade 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes loadingFade {
+
+    from {
+        opacity: 0.4;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+/* =========================
+   FINAL LETTER POLISH
+========================= */
+
+.surprise-content {
+    position: relative;
+}
+
+.surprise-content::before {
+    content: "♡";
+    display: block;
+    text-align: center;
+    font-size: 20px;
+    margin-bottom: 12px;
+    opacity: 0.7;
+}
+
+.letter-ending {
+    margin-top: 25px;
+}
+
+.signature {
+    margin-top: 30px;
+    text-align: right;
+    line-height: 1.7;
+}
+
+.signature span {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    opacity: 0.8;
+}
+/* Prevent accidental double taps */
+button:disabled {
+    pointer-events: none;
+}
